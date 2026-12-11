@@ -1,0 +1,11 @@
+bindAddr = "0.0.0.0"
+bindPort = 10000
+
+auth.method = "token"
+auth.token = "512789812aa7513c3d607f033d8811826fab00522e96828efb2b945b1a3ffc9e"
+
+transport.tls.force = false  
+
+log.to = "console"
+log.level = "info"
+log.maxDays = 3
