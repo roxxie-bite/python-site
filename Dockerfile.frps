@@ -1,6 +1,6 @@
 FROM alpine:3.20
 
-ARG FRP_VERSION=0.61.1
+ARG FRP_VERSION=0.72.0
 
 RUN apk add --no-cache ca-certificates wget nginx bash \
  && wget -qO /tmp/frp.tar.gz \
