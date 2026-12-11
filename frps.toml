@@ -3,7 +3,7 @@ bindPort = 7001
 vhostHTTPPort = 7002
 
 auth.method = "token"
-auth.token = "512789812aa7513c3d607f033d8811826fab00522e96828efb2b945b1a3ffc9e"
+auth.token = "__TOKEN__"
 transport.tls.force = false
 
 log.to = "console"
