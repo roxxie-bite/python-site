@@ -1,11 +1,9 @@
-bindAddr = "0.0.0.0"
-bindPort = 10000
-vhostHTTPPort = 10000              # можно == bindPort, frps сам разделит протоколы
+bindAddr = "127.0.0.1"
+bindPort = 7001
+vhostHTTPPort = 7002
 
 auth.method = "token"
 auth.token = "512789812aa7513c3d607f033d8811826fab00522e96828efb2b945b1a3ffc9e"
-
-# НЕ включать tls.force — Render терминирует TLS раньше, frps получает plain WS
 transport.tls.force = false
 
 log.to = "console"

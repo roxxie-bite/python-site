@@ -2,7 +2,7 @@ FROM alpine:3.20
 
 ARG FRP_VERSION=0.61.1
 
-RUN apk add --no-cache ca-certificates wget \
+RUN apk add --no-cache ca-certificates wget nginx bash \
  && wget -qO /tmp/frp.tar.gz \
       "https://github.com/fatedier/frp/releases/download/v${FRP_VERSION}/frp_${FRP_VERSION}_linux_amd64.tar.gz" \
  && tar -xzf /tmp/frp.tar.gz -C /tmp \
@@ -10,8 +10,11 @@ RUN apk add --no-cache ca-certificates wget \
  && chmod +x /usr/bin/frps \
  && rm -rf /tmp/* /var/cache/apk/*
 
-COPY frps.toml /etc/frp/frps.toml
+COPY frps.toml     /etc/frp/frps.toml
+COPY nginx.conf    /etc/nginx/nginx.conf
+COPY start.sh      /start.sh
+RUN chmod +x /start.sh
 
 EXPOSE 10000
 
-CMD ["frps", "-c", "/etc/frp/frps.toml"]
+CMD ["/start.sh"]
