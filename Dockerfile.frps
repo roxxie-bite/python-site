@@ -4,7 +4,7 @@ ARG FRP_VERSION=0.72.0
 
 RUN apk add --no-cache ca-certificates wget nginx bash \
  && wget -qO /tmp/frp.tar.gz \
-      "https://github.com/fatedier/frp/releases/download/v${FRP_VERSION}/frp_${FRP_VERSION}_linux_amd64.tar.gz" \
+      "https://github.com/fatedier/frp/releases/download/v0.72.0/frp_0.72.0_linux_amd64.tar.gz" \
  && tar -xzf /tmp/frp.tar.gz -C /tmp \
  && mv "/tmp/frp_${FRP_VERSION}_linux_amd64/frps" /usr/bin/frps \
  && chmod +x /usr/bin/frps \
