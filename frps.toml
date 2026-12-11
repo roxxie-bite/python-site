@@ -1,15 +1,13 @@
 bindAddr = "0.0.0.0"
 bindPort = 10000
-vhostHTTPPort = 10000                         # тот же порт — frps сам разделит протоколы
+vhostHTTPPort = 10000              # можно == bindPort, frps сам разделит протоколы
 
-# Важно, когда bindPort == vhostHTTPPort/HTTPSPort:
-transport.tls.disableCustomTLSFirstByte = true
-
-# auth.token убираем, если хочешь, чтобы ЛЮБОЙ frpc мог подключиться
-# (для публичного веб-доступа от посетителей это не нужно — токен только для frpc)
-# Если хочешь ограничить кто может регистрировать прокси — оставь токен:
 auth.method = "token"
 auth.token = "512789812aa7513c3d607f033d8811826fab00522e96828efb2b945b1a3ffc9e"
 
+# НЕ включать tls.force — Render терминирует TLS раньше, frps получает plain WS
+transport.tls.force = false
+
 log.to = "console"
 log.level = "info"
+log.maxDays = 3
